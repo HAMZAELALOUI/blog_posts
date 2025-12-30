@@ -35,17 +35,17 @@ const Write: React.FC = () => {
   };
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <h1 className="text-5xl font-bold text-center mb-12 text-gray-800 mt-8">
+    <div className="container mx-auto px-4 py-12 pt-24">
+      <h1 className="text-4xl font-extrabold text-center mb-8 text-gray-800">
         Create a New Blog Post
       </h1>
       <form
         onSubmit={handleSubmit}
-        className="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-lg"
+        className="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-md"
       >
         <div className="mb-6">
           <label
-            className="block text-gray-700 text-lg font-medium mb-2"
+            className="block text-gray-800 text-lg font-semibold mb-2"
             htmlFor="title"
           >
             Title
@@ -55,13 +55,13 @@ const Write: React.FC = () => {
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="shadow appearance-none border border-gray-300 rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:ring-2 focus:ring-indigo-500"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             placeholder="Enter the title of your blog post"
           />
         </div>
         <div className="mb-6">
           <label
-            className="block text-gray-700 text-lg font-medium mb-2"
+            className="block text-gray-800 text-lg font-semibold mb-2"
             htmlFor="content"
           >
             Content
@@ -70,14 +70,14 @@ const Write: React.FC = () => {
             id="content"
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            className="shadow appearance-none border border-gray-300 rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:ring-2 focus:ring-indigo-500"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             placeholder="Enter the content of your blog post"
-            rows={10}
+            rows={12}
           />
         </div>
         <div className="mb-6">
           <label
-            className="block text-gray-700 text-lg font-medium mb-2"
+            className="block text-gray-800 text-lg font-semibold mb-2"
             htmlFor="image"
           >
             Image
@@ -86,7 +86,7 @@ const Write: React.FC = () => {
             id="image"
             type="file"
             onChange={handleImageChange}
-            className="shadow appearance-none border border-gray-300 rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:ring-2 focus:ring-indigo-500"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg"
           />
           {image && (
             <p className="mt-2 text-gray-600">Selected file: {image.name}</p>
