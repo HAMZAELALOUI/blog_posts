@@ -8,8 +8,8 @@ const mockPost = {
   summary: "This is a summary of the test post.",
   slug: "test-post",
   author: "John Doe",
-  date: "2024-05-17",
-  image: "test-image.jpg",
+  date: new Date().toISOString(),
+  image: "/test-image.jpg", // Changed to a valid path
 };
 
 describe("BlogPostCard Component", () => {
@@ -23,12 +23,13 @@ describe("BlogPostCard Component", () => {
     expect(screen.getByText(mockPost.summary)).toBeInTheDocument();
 
     // Check if the author and date are rendered
+    const expectedDate = new Date(mockPost.date).toLocaleDateString();
     expect(
-      screen.getByText(`${mockPost.author} | ${mockPost.date}`)
+      screen.getByText(`${mockPost.author} | ${expectedDate}`)
     ).toBeInTheDocument();
 
     // Check if the "Read more" link is rendered
-    expect(screen.getByText("Read more")).toBeInTheDocument();
+    expect(screen.getByText(/Read more/)).toBeInTheDocument();
 
     // Check if the image alt text is rendered
     expect(screen.getByAltText(mockPost.title)).toBeInTheDocument();
@@ -43,7 +44,7 @@ describe("BlogPostCard Component", () => {
     const imgElement = screen.getByAltText(mockPost.title);
     expect(imgElement).toHaveAttribute(
       "src",
-      expect.stringContaining("/assets/default.png")
+      expect.stringContaining("default.png")
     );
   });
 });

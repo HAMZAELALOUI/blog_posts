@@ -32,26 +32,28 @@ const LatestArticles: React.FC = () => {
   }, []);
 
   return (
-    <>
-      <h3 className="text-2xl font-bold text-gray-600 mb-4">Latest Articles</h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="py-12">
+      <h3 className="text-3xl font-extrabold text-center text-gray-800 mb-8">
+        Latest Articles
+      </h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {latestPosts.length > 0 ? (
           latestPosts.map((post) => (
             <BlogPostCard
               key={post._id}
               title={post.title}
-              summary={post.content.substring(0, 100)} // Show a part of the content as summary
+              summary={post.content.substring(0, 100)}
               slug={post._id}
-              author="Unknown" // Adjust this if you have author information
+              author="Unknown"
               date={new Date(post.date).toLocaleDateString()}
               image={post.image}
             />
           ))
         ) : (
-          <p>No latest articles available.</p>
+          <p className="text-center text-gray-500">No latest articles available.</p>
         )}
       </div>
-    </>
+    </div>
   );
 };
 

@@ -33,40 +33,45 @@ const FeaturedArticle: React.FC = () => {
   }, []);
 
   if (!featuredPost) {
-    return <p>No featured article available.</p>;
+    return (
+      <div className="text-center py-12">
+        <p className="text-gray-500">No featured article available.</p>
+      </div>
+    );
   }
 
   return (
-    <>
-      <h3 className="text-2xl font-bold text-gray-600 mb-4">
+    <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+      <h3 className="text-3xl font-extrabold text-gray-800 p-6">
         Featured Article
       </h3>
-      <div className="bg-white rounded-xl shadow-md overflow-hidden mb-6">
+      <div className="relative">
         <Image
           src={featuredPost.image || "/assets/default.png"}
           alt="Featured"
-          width={800}
-          height={600}
-          className="w-full h-64 object-cover"
+          width={1200}
+          height={800}
+          className="w-full h-96 object-cover"
         />
-        <div className="p-6">
-          <div className="text-sm text-gray-500">
-            Unknown Author | {new Date(featuredPost.date).toLocaleDateString()}
-          </div>
-          <h2 className="mt-2 text-2xl font-semibold text-gray-800 hover:text-indigo-600">
-            {featuredPost.title}
-          </h2>
-          <p className="mt-2 text-gray-600">
-            {featuredPost.content.substring(0, 100)}...
-          </p>
-          <Link href={`/posts/${featuredPost._id}`} passHref>
-            <span className="mt-4 inline-block text-indigo-600 hover:text-indigo-900">
-              Read more
-            </span>
-          </Link>
-        </div>
+        <div className="absolute inset-0 bg-black bg-opacity-40" />
       </div>
-    </>
+      <div className="p-6">
+        <div className="text-sm text-gray-500 mb-2">
+          Unknown Author | {new Date(featuredPost.date).toLocaleDateString()}
+        </div>
+        <h2 className="text-4xl font-bold text-gray-800 hover:text-blue-600 transition-colors duration-300">
+          {featuredPost.title}
+        </h2>
+        <p className="mt-4 text-gray-700">
+          {featuredPost.content.substring(0, 150)}...
+        </p>
+        <Link href={`/posts/${featuredPost._id}`} passHref>
+          <span className="mt-6 inline-block text-blue-500 hover:text-blue-700 font-semibold">
+            Read more &rarr;
+          </span>
+        </Link>
+      </div>
+    </div>
   );
 };
 

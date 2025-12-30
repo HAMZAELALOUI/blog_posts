@@ -33,33 +33,37 @@ const MainArticle: React.FC = () => {
   }, []);
 
   if (!mainPost) {
-    return <p>No main article available.</p>;
+    return <div className="text-center py-12"><p className="text-gray-500">No main article available.</p></div>;
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-md overflow-hidden mb-6">
-      <Image
-        src={mainPost.image || "/assets/default.png"}
-        alt="Main Article"
-        width={800}
-        height={600}
-        className="w-full h-64 object-cover"
-      />
-      <div className="p-6">
-        <div className="text-sm text-gray-500">
-          Unknown Author | {new Date(mainPost.date).toLocaleDateString()}
+    <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+      <div className="md:flex">
+        <div className="md:w-1/2">
+          <Image
+            src={mainPost.image || "/assets/default.png"}
+            alt="Main Article"
+            width={800}
+            height={600}
+            className="w-full h-full object-cover"
+          />
         </div>
-        <h2 className="mt-2 text-2xl font-semibold text-gray-800 hover:text-indigo-600">
-          {mainPost.title}
-        </h2>
-        <p className="mt-2 text-gray-600">
-          {mainPost.content.substring(0, 100)}...
-        </p>
-        <Link href={`/posts/${mainPost._id}`} passHref>
-          <span className="mt-4 inline-block text-indigo-600 hover:text-indigo-900">
-            Read more
-          </span>
-        </Link>
+        <div className="md:w-1/2 p-8">
+          <div className="text-sm text-gray-500 mb-2">
+            Unknown Author | {new Date(mainPost.date).toLocaleDateString()}
+          </div>
+          <h2 className="text-3xl font-bold text-gray-800 hover:text-blue-600 transition-colors duration-300">
+            {mainPost.title}
+          </h2>
+          <p className="mt-4 text-gray-700">
+            {mainPost.content.substring(0, 200)}...
+          </p>
+          <Link href={`/posts/${mainPost._id}`} passHref>
+            <span className="mt-6 inline-block text-blue-500 hover:text-blue-700 font-semibold">
+              Read more &rarr;
+            </span>
+          </Link>
+        </div>
       </div>
     </div>
   );
